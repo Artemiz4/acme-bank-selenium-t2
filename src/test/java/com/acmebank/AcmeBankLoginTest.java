@@ -1,8 +1,11 @@
 package com.acmebank;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
@@ -16,16 +19,10 @@ class AcmeBankLoginTest {
 
     @BeforeAll
     static void configurarWebDriver() {
-        
         ChromeOptions options = new ChromeOptions();
         driver = new ChromeDriver(options);
-
-        
         driver.manage().window().maximize();
-
         driver.manage().deleteAllCookies();
-
-        
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
         String url = Paths.get("src/test/resources/login_acmebank.html").toUri().toString();
@@ -35,5 +32,28 @@ class AcmeBankLoginTest {
     @Test
     void testConfiguracionYCargaPagina() {
         assertEquals("ACME Bank - Login", driver.getTitle());
+    }
+     @AfterAll
+    static void cerrarNavegador() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+    @Test
+    void testEscenario1LoginExitoso() {
+        WebElement usuarioInput = driver.findElement(By.id("username"));
+        WebElement passwordInput = driver.findElement(By.id("password"));
+        WebElement loginBtn = driver.findElement(By.id("loginBtn"));
+
+        usuarioInput.clear();
+        usuarioInput.sendKeys("admin");
+
+        passwordInput.clear();
+        passwordInput.sendKeys("12345");
+
+        loginBtn.click();
+
+        WebElement mensaje = driver.findElement(By.id("mensaje"));
+        assertEquals("Bienvenido, admin", mensaje.getText());
     }
 }
