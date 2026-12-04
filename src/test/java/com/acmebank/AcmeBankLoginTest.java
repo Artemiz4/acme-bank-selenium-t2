@@ -56,4 +56,21 @@ class AcmeBankLoginTest {
         WebElement mensaje = driver.findElement(By.id("mensaje"));
         assertEquals("Bienvenido, admin", mensaje.getText());
     }
+     @Test
+    void testEscenario2CredencialesInvalidas() {
+        WebElement usuarioInput = driver.findElement(By.id("username"));
+        WebElement passwordInput = driver.findElement(By.id("password"));
+        WebElement loginBtn = driver.findElement(By.id("loginBtn"));
+
+        usuarioInput.clear();
+        usuarioInput.sendKeys("usuario_malo");
+
+        passwordInput.clear();
+        passwordInput.sendKeys("99999");
+
+        loginBtn.click();
+
+        WebElement mensaje = driver.findElement(By.id("mensaje"));
+        assertEquals("Credenciales inválidas", mensaje.getText());
+    }
 }
