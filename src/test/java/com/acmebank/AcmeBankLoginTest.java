@@ -87,4 +87,13 @@ class AcmeBankLoginTest {
         WebElement mensaje = driver.findElement(By.id("mensaje"));
         assertEquals("Todos los campos son obligatorios", mensaje.getText());
     }
+    @Test
+    void testBloqueCCerrarSesion() {
+        WebDriver driverSesion = new ChromeDriver(new ChromeOptions());
+        driverSesion.manage().window().maximize();
+        String url = Paths.get("src/test/resources/login_acmebank.html").toUri().toString();
+        driverSesion.get(url);
+
+        driverSesion.quit();
+    }
 }
